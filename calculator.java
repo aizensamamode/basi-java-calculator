@@ -1,27 +1,28 @@
+
 import java.util.Scanner;
-class calculator{
+class Calculator{
     static int minus(int firstnum, int second){
          System.out.println("\n\n"+firstnum +" - "+ second);
-        firstnum -= second;
-        return firstnum;
+        int result = firstnum - second;
+        return result;
         
     }
     static int multiply(int firstnum, int second){
-         System.out.println("\n\n"+firstnum +" - "+ second);
-        firstnum *= second;
-        return firstnum;
+         System.out.println("\n\n"+firstnum +" * "+ second);
+        int result = firstnum * second;
+        return result;
         
     }
     static int divide(int firstnum, int second){
-         System.out.println("\n\n"+firstnum +" - "+ second);
-        firstnum /= second;
-        return firstnum;
+         System.out.println("\n\n"+firstnum +" / "+ second);
+        int result = firstnum / second;
+        return result ;
         
     }
     static int plus(int firstnum, int second){
-         System.out.println("\n\n"+firstnum +" - "+ second);
-        firstnum += second;
-        return firstnum;
+         System.out.println("\n\n"+firstnum +" + "+ second);
+        int result = firstnum + second;
+        return result;
         
     }
 
@@ -36,30 +37,42 @@ class calculator{
         
         String data_type = scan.nextLine();
 
-        if (data_type.equalsIgnoreCase("-")) {
-            System.out.print(first +" - ");
-            int second = scan.nextInt();
-            System.out.println(minus(first, second)); 
+
+
+
+        switch (data_type.toLowerCase()){
+            case "+" :
+               System.out.print(first +" + ");
+               int second = scan.nextInt();
+               System.out.println(plus(first, second));
+                break;
+            case "/" :
+                 
+                 System.out.print(first + " / ");
+    int second1;
+    do {
+        second1 = scan.nextInt();
+        if (second1 == 0) System.out.println("No, you can't enter 0. Enter again:");
+    } while (second1 == 0);
+
+    System.out.println(divide(first, second1));
+
+              
+                break;
+            case "*" :
+               System.out.print(first +" * ");
+               int second2 = scan.nextInt();
+               System.out.println(multiply(first, second2)); 
+                break;
+            case "-" :
+                System.out.print(first +" - ");
+                int second3 = scan.nextInt();
+                System.out.println(minus(first, second3)); 
+                break;
         }
 
-        if (data_type.equalsIgnoreCase("*")) {
-            System.out.print(first +" * ");
-            int second = scan.nextInt();
-            System.out.println(multiply(first, second)); 
-        }
 
-        if (data_type.equalsIgnoreCase("/")) {
-            System.out.print(first +" / ");
-            int second = scan.nextInt();
-            System.out.println(divide(first, second)); 
-        }
 
-        if (data_type.equalsIgnoreCase("+")) {
-            System.out.print(first +" + ");
-            int second = scan.nextInt();
-            System.out.println(plus(first, second)); 
-        }
-        
        
 
     }
